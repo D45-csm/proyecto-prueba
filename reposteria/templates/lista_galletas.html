@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+    {% block contenido %}
+        <table class="table">
+            <thead>
+                <tr>
+                <th scope="col"> nombre </th>
+                <th scope="col">tipo</th>
+                <th scope="col">descripción</th>
+                <th scope="col">estado</th>
+                <th scope="col">fecha de creación</th>
+                <th></th>
+                <th></th>
+                </tr>
+            </thead>
+            <tbody>
+               {% for galleta in galletas %} 
+                <tr>
+                <td>{{galleta.nombre}}</td>
+                <td>{{galleta.tipo}}</td>
+                <td>{{galleta.descripcion}}</td>
+                {% if galleta.estado == True %}
+                    <td>activo</td>
+                    {% else %}
+                     <td>inactivo</td>
+                {% endif %}
+                <td>{{galleta.fecha_creacion}}</td>  
+                <td><a href="{% url 'editar-galleta' galleta.id %}">editar</a></td>          
+                <td><a href="{% url 'eliminar-galleta' galleta.id %}">eliminar</a></td>              
+                </tr>
+                {% empty %}
+                <h2>no hay registros aún</h2>
+                {% endfor %}
+            </tbody>
+        </table>
+    
+    {% endblock %}
