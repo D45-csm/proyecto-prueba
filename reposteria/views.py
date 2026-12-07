@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.shortcuts import get_object_or_404
+from django.contrib.auth.decorators import login_required
 from reposteria import models
 from .forms import GalletaForm
 # Create your views here.
@@ -12,7 +13,7 @@ def lista_galletas(request):
     }
     return render(request, 'lista_galletas.html', context)
 
-
+@login_required
 def crear_galleta(request):
 
     if request.method == 'POST':
@@ -28,6 +29,7 @@ def crear_galleta(request):
     }
     return render(request, 'crear.html', context)
 
+@login_required
 def editar_galleta(request, pk):
     galleta_editar = get_object_or_404(models.Galleta , pk=pk)
 
@@ -45,6 +47,7 @@ def editar_galleta(request, pk):
     }
     return render(request, 'editar.html', context)
 
+@login_required
 def eliminar_galleta(request, pk):
     galleta = get_object_or_404(models.Galleta , pk=pk)
 
