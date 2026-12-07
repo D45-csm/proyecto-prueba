@@ -23,7 +23,8 @@ from django.urls import include, path
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', TemplateView.as_view(template_name='base.html'), name= 'inicio' ),
-    path('', include('reposteria.urls') )
+    path('', include('reposteria.urls') ),
+    path('', include('usuarios.urls') ),
 ]
 
 if settings.DEBUG:
