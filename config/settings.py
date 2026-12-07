@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'reposteria',
+    'usuarios',
 ]
 
 MIDDLEWARE = [
@@ -118,7 +119,10 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 
-
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL= 'inicio'
+LOGOUT_REDIRECT_URL= 'inicio'
+AUTH_USER_MODEL = 'usuarios.Usuario'
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
